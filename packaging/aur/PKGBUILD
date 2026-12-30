@@ -12,6 +12,7 @@ optdepends=('gnome-shell-extension-appindicator: tray icon on GNOME')
 # The small C parts of the PipeWire bindings do not link with C-only LTO.
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+# Fill in with `updpkgsums` once the release tag is on GitHub.
 sha256sums=('SKIP')
 
 prepare() {
