@@ -1,0 +1,28 @@
+[package]
+name = "nojs"
+version = "0.1.0"
+edition = "2024"
+description = "Tray noise player for tinnitus relief, with left/right balance"
+license = "MIT"
+repository = "https://github.com/Nefiron/nojs"
+default-run = "nojs"
+
+[dependencies]
+adw = { version = "0.9.2", package = "libadwaita", features = ["v1_7", "gtk_v4_10"] }
+ksni = { version = "0.4.0", default-features = false, features = ["blocking", "zruntime"] }
+pipewire = { version = "0.10.1", features = ["v0_3_49"] }
+zbus = "6.11.0"
+
+[[bin]]
+name = "nojs"
+path = "src/main.rs"
+
+[[bin]]
+name = "nojs-window"
+path = "src/window.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

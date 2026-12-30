@@ -1,0 +1,45 @@
+# Maintainer: Nefiron
+pkgname=nojs
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Tray noise player for tinnitus relief, with left/right balance'
+arch=('x86_64')
+url='https://github.com/Nefiron/nojs'
+license=('MIT')
+depends=('glib2' 'glibc' 'gtk4' 'hicolor-icon-theme' 'libadwaita' 'libgcc' 'libpipewire')
+makedepends=('cargo' 'clang')
+optdepends=('gnome-shell-extension-appindicator: tray icon on GNOME')
+# The small C parts of the PipeWire bindings do not link with C-only LTO.
+options=('!lto' '!debug')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+  cargo test --frozen --release --bin nojs
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  local id=io.github.nefiron.Nojs icons="$pkgdir/usr/share/icons/hicolor"
+  install -Dm755 -t "$pkgdir/usr/bin" target/release/nojs target/release/nojs-window
+  install -Dm644 -t "$icons/scalable/apps" "data/icons/$id.svg" "data/icons/$id-paused.svg"
+  install -Dm644 -t "$icons/symbolic/apps" data/icons/*-symbolic.svg
+  install -Dm644 "data/$id.desktop" "$pkgdir/usr/share/applications/$id.desktop"
+  sed -i 's|@BIN@/||' "$pkgdir/usr/share/applications/$id.desktop"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE
+  install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md
+}

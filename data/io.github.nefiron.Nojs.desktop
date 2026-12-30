@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Nojs
+Comment=Noise for tinnitus relief, with left/right balance
+Exec=@BIN@/nojs
+Icon=io.github.nefiron.Nojs
+Categories=AudioVideo;Audio;
+Keywords=tinnitus;noise;white;pink;brown;masking;
+StartupNotify=true
+Actions=toggle;quit;
+
+[Desktop Action toggle]
+Name=Play/Pause
+Exec=@BIN@/nojs toggle
+
+[Desktop Action quit]
+Name=Quit
+Exec=@BIN@/nojs quit
