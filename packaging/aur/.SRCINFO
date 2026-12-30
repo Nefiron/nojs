@@ -1,0 +1,23 @@
+pkgbase = nojs
+	pkgdesc = Tray noise player for tinnitus relief, with left/right balance
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Nefiron/nojs
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = clang
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libadwaita
+	depends = libgcc
+	depends = libpipewire
+	optdepends = gnome-shell-extension-appindicator: tray icon on GNOME
+	options = !lto
+	options = !debug
+	source = nojs-0.1.0.tar.gz::https://github.com/Nefiron/nojs/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 717d8db02a27b22618b9dfc5f3e7f1f41495208388d82d304b79d7ff7fadac72
+
+pkgname = nojs
